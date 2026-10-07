@@ -1,100 +1,119 @@
-import re
-
 with open('src/components/Footer/Footer.module.css', 'r') as f:
     content = f.read()
 
-# Add designation style
-designation_css = """
-.designation {
-    font-family: 'DM Sans', sans-serif;
-    font-size: 11px;
-    font-weight: 400;
-    color: rgba(255, 255, 255, 0.4);
-    letter-spacing: 0.02em;
-    font-style: italic;
-}
-"""
-content = content.replace('.madeByName:hover {', designation_css + '\n.madeByName:hover {')
-
-# Remove newsletter styles
-content = re.sub(r'\.newsletterCard \{.*?\}\n+', '', content, flags=re.DOTALL)
-content = re.sub(r'\.newsletterDesc \{.*?\}\n+', '', content, flags=re.DOTALL)
-content = re.sub(r'\.newsletterForm \{.*?\}\n+', '', content, flags=re.DOTALL)
-content = re.sub(r'\.newsletterInput \{.*?\}\n+', '', content, flags=re.DOTALL)
-content = re.sub(r'\.newsletterInput::placeholder \{.*?\}\n+', '', content, flags=re.DOTALL)
-content = re.sub(r'\.newsletterInput:focus \{.*?\}\n+', '', content, flags=re.DOTALL)
-content = re.sub(r'\.newsletterBtn \{.*?\}\n+', '', content, flags=re.DOTALL)
-content = re.sub(r'\.newsletterBtn:hover \{.*?\}\n+', '', content, flags=re.DOTALL)
-
-# Also remove from mobile media query
-content = re.sub(r'\.newsletterForm \{.*?\}\n+\s+', '', content, flags=re.DOTALL)
-content = re.sub(r'\.newsletterBtn \{.*?\}\n+\s+', '', content, flags=re.DOTALL)
-
-
-# Replace links with largeLinks awwwards style
-large_links_css = """
-.navCol {
+content = content.replace('''
+.ctaLink {
     display: flex;
     flex-direction: column;
-}
-
-.largeLinks {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-}
-
-.largeLinks a {
-    font-family: 'DM Sans', sans-serif;
-    font-size: 32px;
-    font-weight: 300;
-    letter-spacing: -0.02em;
-    color: rgba(255, 255, 255, 0.6);
     text-decoration: none;
-    transition: color 250ms cubic-bezier(0.23, 1, 0.32, 1), transform 250ms cubic-bezier(0.23, 1, 0.32, 1);
+    gap: 32px;
+    padding: 0;
+    position: relative;
+    cursor: pointer;
+}''', '''
+.ctaLink {
     display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    text-decoration: none;
+    gap: 32px;
+    padding: 0;
+    position: relative;
+    cursor: pointer;
+}''')
+
+content = content.replace('''
+.ctaLabel {
+    display: inline-flex;
     align-items: center;
     gap: 12px;
-    width: fit-content;
-    transform-origin: left center;
-}
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: rgba(255, 255, 255, 0.5);
+    padding: 0;
+    margin-top: 12px;
+    transition: all 400ms cubic-bezier(0.16, 1, 0.3, 1);
+    align-self: flex-start;
+}''', '''
+.ctaLabel {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: rgba(255, 255, 255, 0.5);
+    padding: 0;
+    margin-top: 12px;
+    transition: all 400ms cubic-bezier(0.16, 1, 0.3, 1);
+    align-self: center;
+}''')
 
-.arrow {
-    font-size: 24px;
-    font-weight: 200;
-    opacity: 0;
-    transform: translate(-10px, 10px) scale(0.8);
-    transition: opacity 250ms cubic-bezier(0.23, 1, 0.32, 1), transform 250ms cubic-bezier(0.23, 1, 0.32, 1), color 250ms ease;
-    color: rgba(255, 255, 255, 0.2);
-}
+content = content.replace('''
+.ctaHeading {
+    font-family: 'DM Sans', sans-serif;
+    font-size: clamp(1.5rem, 2.5vw, 2.5rem);
+    font-weight: 400;
+    color: rgba(255, 255, 255, 0.4);
+    line-height: 1;
+    position: relative;
+    letter-spacing: -0.02em;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}''', '''
+.ctaHeading {
+    font-family: 'DM Sans', sans-serif;
+    font-size: clamp(1.5rem, 2.5vw, 2.5rem);
+    font-weight: 400;
+    color: rgba(255, 255, 255, 0.4);
+    line-height: 1;
+    position: relative;
+    letter-spacing: -0.02em;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}''')
 
-.largeLinks a:hover {
+content = content.replace('''
+.ctaHeadingMain {
+    font-size: clamp(2.5rem, 4.5vw, 5rem);
+    font-weight: 500;
     color: #FFFFFF;
-    transform: translateX(4px) scale(1.02);
-}
+    letter-spacing: -0.04em;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    transition: color 400ms ease;
+}''', '''
+.ctaHeadingMain {
+    font-size: clamp(2.5rem, 4.5vw, 5rem);
+    font-weight: 500;
+    color: #FFFFFF;
+    letter-spacing: -0.04em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    transition: color 400ms ease;
+}''')
 
-.largeLinks a:hover .arrow {
-    opacity: 1;
-    transform: translate(0, 0) scale(1);
-    color: #a87ffb; /* A nice purple accent */
-}
-"""
 
-content = re.sub(r'\.links \{.*?\}\n+', '', content, flags=re.DOTALL)
-content = re.sub(r'\.links a \{.*?\}\n+', '', content, flags=re.DOTALL)
-content = re.sub(r'\.arrow \{.*?\}\n+', '', content, flags=re.DOTALL)
-content = re.sub(r'\.links a:hover \{.*?\}\n+', '', content, flags=re.DOTALL)
-content = re.sub(r'\.links a:hover \.arrow \{.*?\}\n+', '', content, flags=re.DOTALL)
-
-content = content.replace('.colLabel {', large_links_css + '\n.colLabel {')
-
-# Awwwards layout tweaks
-# We want navGrids to be spacious
-content = re.sub(r'\.navGrids \{.*?\}', '.navGrids {\n    display: grid;\n    grid-template-columns: 1fr 1fr;\n    gap: 64px;\n    margin-top: auto;\n}', content, flags=re.DOTALL)
-content = re.sub(r'\.rightSection \{.*?\}', '.rightSection {\n    display: flex;\n    flex-direction: column;\n    justify-content: flex-end;\n}', content, flags=re.DOTALL)
-
+content = content.replace('''
+    .rightCol, .midCol {
+        align-items: flex-start;
+    }''', '''
+    .rightCol {
+        align-items: flex-start;
+    }
+    .midCol {
+        align-items: center;
+    }''')
 
 with open('src/components/Footer/Footer.module.css', 'w') as f:
     f.write(content)
-
-print("Done updating CSS")
