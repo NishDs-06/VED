@@ -368,6 +368,8 @@
     border-radius: 8px;
     width: min(1000px, 95vw);
     height: min(700px, 90vh);
+    height: min(700px, 90dvh);
+    overscroll-behavior: contain;
     display: flex;
     flex-direction: row;
     overflow: hidden;
@@ -456,6 +458,7 @@
     flex: 1.2;
     padding: 64px 48px;
     overflow-y: auto;
+    overscroll-behavior: contain;
     display: flex;
     flex-direction: column;
     scrollbar-width: thin;
@@ -641,6 +644,16 @@
     .popup {
         flex-direction: column;
         overflow-y: auto;
+    }
+
+    /* The whole popup scrolls here: keep close within reach */
+    .closeBtn {
+        position: sticky;
+        top: 24px;
+        flex: none;
+        align-self: flex-end;
+        margin: 24px 24px -60px 0;
+        background: rgba(20, 20, 20, 0.85);
     }
     
     .popupImageSide {

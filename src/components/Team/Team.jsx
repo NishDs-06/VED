@@ -300,7 +300,7 @@ function MemberSheet({ list, index, committeeTitle, getCard, onIndex, onClosed }
     return (
         <div className={styles.sheetLayer} role="dialog" aria-modal="true" aria-label={`${m.name}, ${m.role}`}>
             <div className={styles.backdrop} ref={backdropRef} onClick={close} />
-            <div className={styles.sheet}>
+            <div className={styles.sheet} data-lenis-prevent>
                 <div className={styles.surface} ref={surfaceRef} />
                 <div className={`${styles.sheetPhoto} ${m.img ? '' : styles.sheetPhotoEmpty}`} ref={photoRef} style={{ '--a': m.w / m.h, backgroundImage: m.img ? `url(/team/${m.img}-sm.webp)` : 'none' }}>
                     <Portrait m={m} size="lg" />

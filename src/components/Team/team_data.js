@@ -122,12 +122,12 @@ export const MEMBERS = [
     {
         id: 'ex-pth-peri', committee: 'exec',
         role: 'Events', name: 'Peri Tripura Haasini',
-        img: null, w: 4, h: 5,
+        img: 'haasini', w: 1153, h: 1200,
     },
     {
         id: 'ex-ib-ishan', committee: 'exec',
         role: 'Events', name: 'Ishan Bhattacharyya',
-        img: null, w: 4, h: 5,
+        img: 'ishan', w: 900, h: 1200,
     },
     {
         id: 'ex-v-venkatram', committee: 'exec',
@@ -137,7 +137,7 @@ export const MEMBERS = [
     {
         id: 'ex-aj-ansh', committee: 'exec',
         role: 'Events', name: 'Ansh Jain',
-        img: null, w: 4, h: 5,
+        img: 'ansh', w: 413, h: 531,
     },
     {
         id: 'ex-vg-virat', committee: 'exec',
@@ -147,17 +147,17 @@ export const MEMBERS = [
     {
         id: 'ex-aa-aarit', committee: 'exec',
         role: 'Graphic Design & Video Editing', name: 'Aarit Aggarwal',
-        img: null, w: 4, h: 5,
+        img: 'aarit', w: 906, h: 1200,
     },
     {
         id: 'ex-ap-abhilash', committee: 'exec',
         role: 'Graphic Design & Video Editing', name: 'Abhilash Pradhan',
-        img: null, w: 4, h: 5,
+        img: 'abhilash', w: 674, h: 1200,
     },
     {
         id: 'ex-vk-vaishnavi', committee: 'exec',
         role: 'Graphic Design & Video Editing', name: 'Vaishnavi K',
-        img: null, w: 4, h: 5,
+        img: 'vaishnavi', w: 1200, h: 1172,
     },
     {
         id: 'fa1', committee: 'faculty',

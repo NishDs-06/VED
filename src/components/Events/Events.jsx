@@ -104,7 +104,7 @@ function EventPopup({ event, onClose }) {
 
     return (
         <div className={`${styles.overlay} ${isClosing ? styles.overlayClosing : ''}`} onClick={handleOverlayClick}>
-            <div className={`${styles.popup} ${isClosing ? styles.popupClosing : ''}`} onClick={e => e.stopPropagation()}>
+            <div className={`${styles.popup} ${isClosing ? styles.popupClosing : ''}`} data-lenis-prevent onClick={e => e.stopPropagation()}>
                 
                 <button className={styles.closeBtn} onClick={handleOverlayClick} aria-label="Close">
                     <svg width="12" height="12" viewBox="0 0 12 12" fill="none">

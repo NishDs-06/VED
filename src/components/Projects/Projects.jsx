@@ -40,7 +40,7 @@ function ProjectPopup({ project, onClose }) {
 
     return (
         <div className={styles.overlay} onClick={onClose}>
-            <div className={styles.popup} onClick={e => e.stopPropagation()}>
+            <div className={styles.popup} data-lenis-prevent onClick={e => e.stopPropagation()}>
 
                 <button className={styles.closeBtn} onClick={onClose} aria-label="Close">
                     <svg width="11" height="11" viewBox="0 0 12 12" fill="none">
