@@ -440,7 +440,7 @@ export default function VEDLogoCanvas({ heroRef, heroTextRef, scrollCueRef }) {
             if (PRM) { entryProg = 1; entryDone = true; revealUI(); startBreathing(); return }
             const p = { t: 0 }
             gsap.to(p, {
-                t: 1, duration: 2.2, ease: 'power3.out', delay: 0.25,
+                t: 1, duration: 1.5, ease: 'power3.out', delay: 0.1,
                 onUpdate() { entryProg = p.t },
                 onComplete() { entryProg = 1; entryDone = true; revealUI(); startBreathing() },
             })
@@ -452,7 +452,7 @@ export default function VEDLogoCanvas({ heroRef, heroTextRef, scrollCueRef }) {
                 gsap.set(t, { autoAlpha: 1 }) // Make container visible
                 gsap.fromTo(t.children, 
                     { autoAlpha: 0, y: 20 }, 
-                    { autoAlpha: 1, y: 0, duration: 1.2, stagger: 0.2, ease: 'expo.out' }
+                    { autoAlpha: 1, y: 0, duration: 0.8, stagger: 0.08, ease: 'expo.out' }
                 )
             }
             if (c) gsap.fromTo(c, { autoAlpha: 0, y: -15 }, { autoAlpha: 1, y: 0, duration: 1.0, ease: 'expo.out', delay: 0.5 })
@@ -464,20 +464,22 @@ export default function VEDLogoCanvas({ heroRef, heroTextRef, scrollCueRef }) {
         /* ── ScrollTrigger ─────────────────────────────────── */
         let heroST = null
         function setupScrollTrigger() {
+            // Reduced motion: no pinned scroll, the hero is just the logo
+            if (PRM) { window.dispatchEvent(new Event('hero-st-ready')); return }
             const heroEl = heroRef?.current
             heroST = ScrollTrigger.create({
                 trigger: heroEl || '#hero',
-                start: 'top top', end: '+=380%', scrub: 1.2, pin: true, refreshPriority: 2,
+                start: 'top top', end: '+=160%', scrub: 0.6, pin: true, refreshPriority: 2,
                 onUpdate(self) {
                     scrollProg = self.progress
                     const t = heroTextRef?.current, c = scrollCueRef?.current
 
                     if (self.progress > 0.03) {
                         const fade = Math.max(0, 1 - (self.progress - 0.03) / 0.10)
-                        if (t) t.style.opacity = fade
+                        if (t) { t.style.opacity = fade; t.style.visibility = fade ? 'visible' : 'hidden' }
                         if (c) c.style.opacity = 0
                     } else if (entryDone) {
-                        if (t) t.style.opacity = 1
+                        if (t) { t.style.opacity = 1; t.style.visibility = 'visible' }
                         if (c) c.style.opacity = 1
                     }
 

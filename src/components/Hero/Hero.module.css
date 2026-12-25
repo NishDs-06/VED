@@ -62,3 +62,16 @@
         width: 100%;
     }
 }
+
+.joinButton {
+    margin-top: 10px;
+    padding: 13px 26px;
+    border-radius: 99px;
+    background: #fff;
+    color: #000;
+    font: 500 15px/1.2 'DM Sans', sans-serif;
+    text-decoration: none;
+}
+
+.joinButton:hover { background: #dcdcdc; }
+.joinButton:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }

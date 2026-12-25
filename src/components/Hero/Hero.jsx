@@ -37,7 +37,7 @@ export default function Hero() {
                 aria-hidden="true"
                 style={{
                     position: 'absolute',
-                    bottom: 'clamp(10%, 12vh, 12%)',
+                    bottom: 'clamp(24px, 5vh, 56px)',
                     left: '50%',
                     transform: 'translateX(-50%)',
                     opacity: 0,

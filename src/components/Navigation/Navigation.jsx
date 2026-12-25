@@ -7,10 +7,14 @@ export default function Navigation() {
     const navRef = useRef(null);
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
     const [scrolled, setScrolled] = useState(false);
+    const [atFooter, setAtFooter] = useState(false);
 
     useEffect(() => {
         const handleScroll = () => {
             setScrolled(window.scrollY > 50);
+            // The footer has the same links, so the menu steps aside instead of covering them
+            const footer = document.getElementById('connect');
+            setAtFooter(!!footer && footer.getBoundingClientRect().top < 110);
         };
         window.addEventListener('scroll', handleScroll);
         return () => window.removeEventListener('scroll', handleScroll);
@@ -18,22 +22,21 @@ export default function Navigation() {
 
     useLayoutEffect(() => {
         gsap.fromTo(navRef.current, {
-            y: -100,
+            y: -16,
             opacity: 0,
-            scale: 0.95
+            scale: 0.98
         }, {
             y: 0,
             opacity: 1,
             scale: 1,
-            duration: 1.2,
-            delay: 1.5,
-            ease: 'expo.out'
+            duration: 0.4,
+            ease: 'power3.out'
         });
     }, []);
 
     return (
         <>
-        <nav className={`main-nav-pill ${scrolled ? 'scrolled' : ''}`} ref={navRef}>
+        <nav className={`main-nav-pill ${scrolled ? 'scrolled' : ''} ${atFooter ? 'at-footer' : ''}`} ref={navRef}>
             <div className="nav-pill-inner">
                 <div className="nav-logo">
                     <Link to="/" onClick={() => setIsMobileMenuOpen(false)}>

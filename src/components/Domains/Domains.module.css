@@ -136,57 +136,36 @@
 
 /* "Domains" label — only shows on the first panel above the title */
 .sectionLabel {
-    font-family: 'DM Mono', monospace;
-    font-size: clamp(28px, 4vw, 56px);
-    font-weight: 900;
-    letter-spacing: -0.02em;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 18px;
     color: rgba(255, 255, 255, 0.72);
-    text-transform: uppercase;
-    line-height: 1.05;
+    line-height: 1.4;
     margin-bottom: 0;
 }
 
-.panelNum {
-    font-family: 'DM Mono', monospace;
-    font-size: clamp(80px, 12vw, 140px);
+.panelTitle {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(42px, 6vw, 86px);
+    font-weight: 500;
     line-height: 1;
     color: var(--text);
-    opacity: 0.04;
-    position: absolute;
-    top: var(--sp-5);
-    right: var(--sp-5);
-    user-select: none;
-    pointer-events: none;
-}
-
-.panelEven .panelNum {
-    right: auto;
-    left: var(--sp-5);
-}
-
-.panelTitle {
-    font-family: 'DM Mono', monospace;
-    font-size: clamp(42px, 6vw, 86px);
-    font-weight: 900;
-    line-height: 1.05;
-    color: var(--text);
-    letter-spacing: -0.02em;
+    letter-spacing: -0.045em;
     text-wrap: balance;
 }
 
 .panelDesc {
     font-family: 'DM Sans', sans-serif;
-    font-size: 15px;
-    line-height: 1.75;
-    color: var(--muted);
+    font-size: 17px;
+    line-height: 1.65;
+    color: rgba(255, 255, 255, 0.74);
     max-width: 420px;
     text-wrap: pretty;
 }
 
 .panelTools {
     font-family: 'DM Mono', monospace;
-    font-size: 10px;
-    letter-spacing: 0.22em;
+    font-size: 12px;
+    letter-spacing: 0.08em;
     color: rgba(255, 255, 255, 0.8);
     text-transform: uppercase;
     margin-top: var(--sp-1);
@@ -508,22 +487,11 @@
     }
 
     .panelTitle {
-        font-size: clamp(28px, 8vw, 42px);
-        font-weight: 700;
-    }
-
-    .panelNum {
-        font-size: 54px;
-        top: 12px;
-        right: 16px;
-    }
-
-    .panelEven .panelNum {
-        left: 16px;
+        font-size: clamp(32px, 9vw, 42px);
     }
 
     .panelDesc {
-        font-size: 14px;
+        font-size: 16px;
     }
 
     .progressBar {
@@ -533,4 +501,17 @@
     .perspectiveGrid {
         display: none;
     }
+}
+
+/* ── Reduced motion: panels stack and scroll normally ───────── */
+@media (prefers-reduced-motion: reduce) {
+    .domainsSection { height: auto; }
+    .domainTrack { flex-direction: column; height: auto; }
+    .panel { height: auto; padding-block: 72px; }
+    .progressBar,
+    .glitchOverlay { display: none; }
+    .perspectiveGrid { animation: none; }
+
+    /* Jump each diagram to its finished state */
+    .vizSvg * { animation-duration: 1ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; }
 }

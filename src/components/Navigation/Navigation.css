@@ -23,7 +23,12 @@
     border-radius: 9999px;
     box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), inset 0 0 0 1px rgba(255, 255, 255, 0.05);
     pointer-events: auto; /* Re-enable clicks */
-    transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+    transition: background-color 0.3s ease, border-color 0.3s ease, opacity 0.2s ease, visibility 0.2s, transform 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.main-nav-pill.at-footer .nav-pill-inner {
+    opacity: 0;
+    visibility: hidden;
 }
 
 .main-nav-pill.scrolled .nav-pill-inner {

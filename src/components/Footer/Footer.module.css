@@ -1,389 +1,154 @@
-@import url('https://fonts.googleapis.com/css2?family=Rubik+80s+Fade&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Grand+Hotel&display=swap');
-
-
 .footer {
-    background: #050507;
-    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    --text-2: rgba(255, 255, 255, 0.7);
+    --line: rgba(255, 255, 255, 0.14);
+    --pad: clamp(20px, 4.4vw, 64px);
+
     position: relative;
-    overflow: hidden;
+    /* Starts below the fixed menu when someone jumps here */
+    padding: 128px var(--pad) 0;
+    background: #000;
+    border-top: 1px solid var(--line);
+    color: #fff;
+    font: 400 16px/1.5 'DM Sans', sans-serif;
+}
+
+.footer a { color: inherit; text-decoration: none; }
+
+.footer a:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 6px;
+    border-radius: 4px;
+}
+
+/* ── Headline and links ──────────────────────────────────────── */
+.top {
     display: flex;
-    flex-direction: column;
+    justify-content: space-between;
+    gap: 56px clamp(32px, 6vw, 96px);
 }
 
-.footer::before {
-    content: '';
-    position: absolute;
-    bottom: -80px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 800px;
-    height: 340px;
-    background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.08) 0%, transparent 70%);
-    pointer-events: none;
-    z-index: 0;
-}
-
-.footer::after {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 2px;
-    background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.4) 20%, #FFFFFF 50%, rgba(255, 255, 255, 0.4) 80%, transparent 100%);
-}
-
-/* ── Main Layout ─────────────────────────────────────────────── */
-.mainGrid {
-    position: relative;
-    z-index: 1;
-    padding: 100px 64px 80px;
-    display: grid;
-    grid-template-columns: repeat(12, 1fr);
-    gap: 32px;
-    align-items: flex-start;
-}
-
-/* ── Left Column (Brand) ─────────────────────────────────────── */
-.leftCol {
-    grid-column: 1 / 6;
-    display: flex;
-    flex-direction: column;
-    gap: 64px;
-}
-
-.brandInfo {
-    display: flex;
-    flex-direction: column;
-    gap: 24px;
-}
-
-.brandLogoRow {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 8px;
-}
-
-.brandName {
-    font-family: 'Rubik 80s Fade', 'DM Mono', monospace;
-    font-size: 72px;
-    font-weight: 400;
-    color: #FFFFFF;
-    letter-spacing: 0.06em;
-    line-height: 1;
-    text-shadow: 0 0 16px rgba(255, 255, 255, 0.9), 0 0 40px rgba(255, 255, 255, 0.55), 0 0 80px rgba(255, 255, 255, 0.25);
-}
-
-.brandText {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-}
-
-.brandFull {
-    font-family: 'DM Sans', sans-serif;
-    font-size: 26px;
-    font-weight: 500;
-    color: rgba(255, 255, 255, 0.85);
-}
-
-.brandLocation {
-    font-family: 'DM Mono', monospace;
-    font-size: 16px;
-    color: rgba(255, 255, 255, 0.5);
-    letter-spacing: 0.1em;
-}
-
-.tagline {
-    font-family: 'DM Mono', monospace;
-    font-style: italic;
-    font-size: 16px;
-    color: rgba(255, 255, 255, 0.45);
-    line-height: 1.7;
-}
-
-.midCol {
-    grid-column: 6 / 10;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 24px;
-}
-
-
-
-.rightColLabel {
-    font-family: 'DM Mono', monospace;
-    font-size: 13px;
-    letter-spacing: 0.1em;
-    color: rgba(255, 255, 255, 0.4);
-    text-transform: uppercase;
-    margin-top: 12px;
-    line-height: 1;
-}
-
-.socialList {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    margin-top: 5%;
-    width: max-content;
-}
-
-.socialLinkItem {
-    display: flex;
-    align-items: center;
-    justify-content: flex-start;
-    text-decoration: none;
-    color: rgba(255, 255, 255, 0.5);
-    transition: color 400ms ease-out;
-    width: 100%;
-}
-
-.socialText {
-    font-size: clamp(1.5rem, 2.5vw, 2.5rem); /* Make them pop without borders */
-    letter-spacing: -0.02em;
-    line-height: 1;
-    transition: transform 500ms cubic-bezier(0.16, 1, 0.3, 1), color 400ms ease;
-}
-
-.linkedinText {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    font-weight: 700;
-}
-
-.instagramText {
-    font-family: 'Grand Hotel', cursive;
-    font-weight: 400;
-    font-size: clamp(2rem, 3vw, 3rem); /* Script fonts usually need to be a bit larger */
-}
-
-@media (hover: hover) and (pointer: fine) {
-    .socialLinkItem:hover .socialText {
-        transform: translateX(12px);
-    }
-    
-    .socialLinkItem:hover .linkedinText {
-        color: #0a66c2;
-    }
-
-    .socialLinkItem:hover .instagramText {
-        color: #e1306c; /* Or a fallback instagram pink */
-    }
-}
-
-.madeBy {
-    grid-column: 10 / 13;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    align-items: flex-end;
-    text-align: right;
-}
-
-.madeByLabel {
-    font-family: 'DM Mono', monospace;
-    font-size: 10px;
-    letter-spacing: 0.30em;
-    color: rgba(255, 255, 255, 0.35);
-    text-transform: uppercase;
-}
-
-.madeByName {
-    font-family: 'DM Mono', monospace;
-    font-size: 14px;
-    font-weight: 500;
-    color: rgba(255, 255, 255, 0.85);
-    letter-spacing: 0.04em;
-    text-decoration: none;
-    transition: color 200ms ease, text-shadow 200ms ease;
-    display: inline-block;
-}
-
-.madeByName:hover {
-    color: #FFFFFF;
-    text-shadow: 0 0 12px rgba(255, 255, 255, 0.6);
-}
-
-.designation {
-    font-family: 'DM Sans', sans-serif;
-    font-size: 13px;
-    font-weight: 400;
-    color: rgba(255, 255, 255, 0.4);
-    letter-spacing: 0.02em;
-}
-
-/* ── Right Column (Awwwards/Emil Typography CTA) ────────── */
-.rightCol {
-    grid-column: 10 / 13;
-    display: flex;
-    flex-direction: column;
-    gap: 32px;
-    margin-top: 0px;
-    align-items: flex-start;
-    padding-right: 0;
-}
-
-.ctaLink {
-    display: flex;
-    flex-direction: column;
-    text-decoration: none;
-    gap: 32px;
-    padding: 0;
-    position: relative;
-    cursor: pointer;
-}
-
-
-
-
-
-.ctaLabel {
-    display: inline-flex;
-    align-items: center;
-    gap: 12px;
-    font-family: 'DM Mono', monospace;
-    font-size: 13px;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    color: rgba(255, 255, 255, 0.5);
-    padding: 0;
-    margin-top: 12px;
-    transition: all 400ms cubic-bezier(0.16, 1, 0.3, 1);
-    align-self: flex-start;
-}
-
-.ctaLink:hover .ctaLabel {
-    color: #FFFFFF;
-}
+.cta { display: block; }
 
 .ctaHeading {
-    font-family: 'DM Sans', sans-serif;
-    font-size: clamp(1.5rem, 2.5vw, 2.5rem);
-    font-weight: 400;
-    color: rgba(255, 255, 255, 0.4);
-    line-height: 1;
-    position: relative;
-    letter-spacing: -0.02em;
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
+    display: block;
+    font: 500 clamp(3.1rem, min(7.6vw, 13svh), 7.5rem)/0.95 'Space Grotesk', sans-serif;
+    letter-spacing: -0.055em;
 }
 
-.ctaHeadingMain {
-    font-size: clamp(2.5rem, 4.5vw, 5rem);
-    font-weight: 500;
-    color: #FFFFFF;
-    letter-spacing: -0.04em;
-    display: flex;
-    align-items: center;
-    gap: 20px;
-    transition: color 400ms ease;
-}
-
-.ctaIconWrapper {
+.ctaLine {
     display: inline-flex;
     align-items: center;
-    justify-content: center;
-    width: clamp(50px, 8vw, 80px);
-    height: clamp(50px, 8vw, 80px);
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    transition: all 500ms cubic-bezier(0.16, 1, 0.3, 1);
+    gap: 0.2em;
 }
 
 .ctaIcon {
-    width: 36%;
-    height: 36%;
-    color: #FFFFFF;
-    transition: transform 500ms cubic-bezier(0.16, 1, 0.3, 1);
+    display: grid;
+    place-items: center;
+    width: 0.8em;
+    height: 0.8em;
+    margin-top: 0.12em;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 50%;
+    transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease;
 }
 
-.ctaLink:hover .ctaIconWrapper {
-    background: #FFFFFF;
-    border-color: #FFFFFF;
+.ctaIcon svg {
+    width: 46%;
+    transition: transform 250ms cubic-bezier(0.23, 1, 0.32, 1);
 }
 
-.ctaLink:hover .ctaIcon {
-    color: #050507;
-    transform: translate(3px, -3px) scale(1.1);
+.email {
+    display: inline-block;
+    margin-top: 24px;
+    font-size: clamp(1.05rem, 1.4vw, 1.25rem);
+    color: var(--text-2);
+    transition: color 200ms ease;
 }
+
+.links {
+    display: flex;
+    gap: clamp(40px, 5vw, 80px);
+    padding-top: 0.6rem;
+    white-space: nowrap;
+}
+
+.links ul { list-style: none; }
+
+.links a {
+    display: inline-block;
+    padding: 5px 0;
+    font-size: 17px;
+    color: var(--text-2);
+    transition: color 200ms ease;
+}
+
+.links ul:first-child a { color: #fff; }
+
+/* ── Dotted wordmark ─────────────────────────────────────────── */
+.brand {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 32px clamp(32px, 6vw, 96px);
+    margin-top: clamp(40px, 9svh, 110px);
+}
+
+.wordmark {
+    margin-left: -0.03em;
+    font: 400 clamp(8.5rem, min(31vw, 44svh), 32rem)/0.74 'Rubik 80s Fade', 'Bebas Neue', sans-serif;
+    letter-spacing: 0.01em;
+    user-select: none;
+}
+
+.about { color: var(--text-2); }
+
+.club {
+    font-size: clamp(1.15rem, 1.5vw, 1.4rem);
+    line-height: 1.3;
+    color: #fff;
+    text-wrap: balance;
+}
+
+.tagline { margin-top: 20px; }
 
 /* ── Bottom strip ────────────────────────────────────────────── */
 .strip {
-    position: relative;
-    z-index: 1;
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
-    padding: 32px 64px;
-    display: grid;
-    grid-template-columns: repeat(12, 1fr);
-    gap: 32px;
-    align-items: flex-start;
-}
-
-.stripLeft {
-    grid-column: 1 / 6;
     display: flex;
-    flex-direction: column;
-    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 6px 32px;
+    margin-top: clamp(24px, 5svh, 56px);
+    padding: 20px 0 24px;
+    border-top: 1px solid var(--line);
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.6);
 }
 
-.strip span {
-    font-family: 'DM Mono', monospace;
-    font-size: 11px;
-    letter-spacing: 0.1em;
-    color: rgba(255, 255, 255, 0.35);
-    text-transform: uppercase;
+.strip a {
+    color: #fff;
+    text-decoration: underline;
+    text-decoration-color: rgba(255, 255, 255, 0.35);
+    text-underline-offset: 4px;
 }
 
-/* ── Mobile ──────────────────────────────────────────────────── */
-@media (max-width: 768px) {
-    .mainGrid {
-        display: flex;
-        flex-direction: column;
-        padding: 64px 24px;
-        gap: 80px;
-    }
+@media (hover: hover) and (pointer: fine) {
+    .cta:hover .ctaIcon { background: #fff; border-color: #fff; color: #000; }
+    .cta:hover .ctaIcon svg { transform: translate(8%, -8%); }
+    .cta:hover .email,
+    .links a:hover { color: #fff; }
+    .links ul:first-child a:hover,
+    .strip a:hover { text-decoration: underline; text-decoration-color: #fff; text-underline-offset: 4px; }
+}
 
-    .brandName {
-        font-size: 64px;
-    }
-    
-    .socialLogos {
-        gap: 24px;
-    }
-    
-    .rightCol {
-        margin-top: 0;
-        padding-left: 0;
-        padding-right: 0;
-    }
-    .socialLinkItem { justify-content: flex-start; }
-    .rightCol, .midCol {
-        align-items: flex-start;
-    }
-    
+.cta:active .ctaIcon { transform: scale(0.95); }
 
-    
+@media (max-width: 900px) {
+    .top { flex-direction: column; }
+}
 
-
-    .strip {
-        display: flex;
-        padding: 24px;
-        flex-direction: column;
-        gap: 32px;
-        text-align: center;
-        align-items: center;
-    }
-    
-    .stripLeft, .madeBy {
-        align-items: center;
-        text-align: center;
-    }
+@media (max-width: 640px) {
+    .footer { padding-top: 88px; }
+    .brand { flex-direction: column; align-items: flex-start; }
+    .wordmark { font-size: 43vw; }
+    .links a { padding: 8px 0; }
 }

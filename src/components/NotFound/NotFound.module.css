@@ -1,0 +1,119 @@
+.page {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 100svh;
+    padding: 132px clamp(20px, 4.4vw, 64px) 64px;
+    color: #fff;
+}
+
+/* Flickers as the page loads, then loses power until the switch closes */
+.code {
+    font: 400 clamp(8rem, min(37vw, 44svh), 36rem)/0.76 'Rubik 80s Fade', 'Bebas Neue', sans-serif;
+    text-align: center;
+    user-select: none;
+    opacity: 0.2;
+    transition: opacity 250ms ease-out 420ms;
+    animation: powerCut 1100ms linear;
+}
+
+.closed .code { opacity: 1; }
+
+@keyframes powerCut {
+    0%, 35% { opacity: 1; }
+    42% { opacity: 0.3; }
+    52%, 72% { opacity: 0.85; }
+    100% { opacity: 0.2; }
+}
+
+/* ── Circuit ─────────────────────────────────────────────────── */
+.circuit {
+    display: flex;
+    align-items: flex-end;
+    margin-top: clamp(28px, 6svh, 64px);
+    color: #fff;
+    text-decoration: none;
+}
+
+.circuit:focus-visible { outline: 2px solid #fff; outline-offset: 10px; border-radius: 6px; }
+
+.label {
+    font: 400 16px/40px 'DM Mono', monospace; /* centres the text on the wire */
+}
+
+.wire {
+    position: relative;
+    flex: 1;
+    height: 2px;
+    margin: 0 14px 19px;
+    background: rgba(255, 255, 255, 0.25);
+}
+
+.live { margin-right: 0; }
+.switch + .wire { margin-left: 0; }
+
+.wire::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: #fff;
+    transform: scaleX(0);
+    transform-origin: left;
+}
+
+/* Power reaches the switch, but no further until it closes */
+.live::after { transform: none; }
+.closed .wire::after { transform: none; transition: transform 260ms linear 170ms; }
+
+.switch {
+    flex: none;
+    width: 140px;
+    height: 80px;
+    overflow: visible;
+}
+
+.lever {
+    transform: rotate(-26deg);
+    transform-origin: 8px 60px;
+    transition: transform 170ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .circuit:hover .lever { transform: rotate(-17deg); }
+}
+
+.closed .circuit .lever { transform: none; }
+
+/* ── Text ────────────────────────────────────────────────────── */
+.text {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px 48px;
+    margin-top: clamp(24px, 5svh, 48px);
+}
+
+.title {
+    font: 500 clamp(1.8rem, 3.2vw, 3rem)/1.05 'Space Grotesk', sans-serif;
+    letter-spacing: -0.04em;
+    text-wrap: balance;
+}
+
+.desc {
+    max-width: 42ch;
+    font: 400 17px/1.55 'DM Sans', sans-serif;
+    color: rgba(255, 255, 255, 0.74);
+}
+
+@media (max-width: 640px) {
+    .code { font-size: 38vw; }
+    .switch { width: 105px; height: 60px; }
+    .wire { margin-bottom: 14px; margin-inline: 10px; }
+    .label { line-height: 30px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .code { animation: none; }
+    .lever { transition: none; }
+}

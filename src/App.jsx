@@ -7,6 +7,7 @@ import ProjectsPage from './pages/ProjectsPage';
 import EventsPage from './pages/EventsPage';
 import TeamPage from './pages/TeamPage';
 import AnnouncementsPage from './pages/AnnouncementsPage';
+import NotFound from './components/NotFound/NotFound';
 
 function AnimatedRoutes() {
     const location = useLocation();
@@ -18,8 +19,8 @@ function AnimatedRoutes() {
             // Fade out the current page
             gsap.to(containerRef.current, {
                 opacity: 0,
-                duration: 0.4,
-                ease: 'power2.inOut',
+                duration: 0.15,
+                ease: 'power2.out',
                 onComplete: () => {
                     // Reset scroll right as the screen goes black
                     if (window.__scrollToTop) window.__scrollToTop();
@@ -30,7 +31,7 @@ function AnimatedRoutes() {
                     // Fade in the new page
                     gsap.to(containerRef.current, {
                         opacity: 1,
-                        duration: 0.5,
+                        duration: 0.25,
                         ease: 'power2.out',
                         clearProps: 'opacity' // clean up inline styles after
                     });
@@ -47,6 +48,7 @@ function AnimatedRoutes() {
                 <Route path="/projects" element={<ProjectsPage />} />
                 <Route path="/events" element={<EventsPage />} />
                 <Route path="/team" element={<TeamPage />} />
+                <Route path="*" element={<NotFound />} />
             </Routes>
         </div>
     );

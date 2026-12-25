@@ -226,7 +226,7 @@ export default function Domains() {
         )
         panelRefs.current.forEach(p => { if (p) panelObserver.observe(p) })
 
-        if (IS_TOUCH) {
+        if (IS_TOUCH || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
             return () => { panelObserver.disconnect() }
         }
 
@@ -244,7 +244,7 @@ export default function Domains() {
                 invalidateOnRefresh: true,
                 refreshPriority: 1,
                 start: 'top top',
-                end: () => `+=${window.innerWidth * (DOMAINS.length - 1)}`,
+                end: () => `+=${window.innerHeight * 0.75 * (DOMAINS.length - 1)}`,
                 scrub: 1.5,
                 onUpdate(self) {
                     // Pause the diagram loops while the track slides; they repaint the
@@ -276,10 +276,6 @@ export default function Domains() {
                 onLeave() {
                     const xMax = -window.innerWidth * (DOMAINS.length - 1)
                     track.style.transform = `translateX(${xMax}px)`
-                },
-                onEnterBack() {
-                    lastPanel = 0
-                    track.style.transform = 'translateX(0px)'
                 },
             })
         }
@@ -324,8 +320,7 @@ export default function Domains() {
                             <>
                                 <div className={styles.vizArea}><DomainVisual type={d.visual} /></div>
                                 <div className={styles.textArea}>
-                                    <span className={styles.panelNum}>{d.num}</span>
-                                    {i === 0 && <p className={styles.sectionLabel}>Domains</p>}
+                                    {i === 0 && <p className={styles.sectionLabel}>What we work on</p>}
                                     <h2 className={styles.panelTitle}>{d.title}</h2>
                                     <p className={styles.panelDesc}>{d.desc}</p>
                                     <p className={styles.panelTools}>{d.tools}</p>
@@ -334,7 +329,6 @@ export default function Domains() {
                         ) : (
                             <>
                                 <div className={styles.textArea}>
-                                    <span className={styles.panelNum}>{d.num}</span>
                                     <h2 className={styles.panelTitle}>{d.title}</h2>
                                     <p className={styles.panelDesc}>{d.desc}</p>
                                     <p className={styles.panelTools}>{d.tools}</p>

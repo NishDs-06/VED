@@ -39,7 +39,7 @@ export default function Layout({ children }) {
         gsap.ticker.lagSmoothing(0);
         
         window.__scrollToTop = () => {
-            if (lenisRef.current) lenisRef.current.scrollTo(0, { immediate: true });
+            if (lenisRef.current) lenisRef.current.scrollTo(0, { immediate: true, force: true });
         };
 
         const onPopupOpen = () => lenis.stop();

@@ -1,234 +1,195 @@
 .container {
-    width: 100%;
-    min-height: 100vh;
-    background: #020202;
-    color: #ffffff;
-    position: relative;
-    overflow-x: hidden;
-    padding-bottom: 200px;
-}
+    --text-2: rgba(255, 255, 255, 0.74);
+    --text-3: rgba(255, 255, 255, 0.6);
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 
-.ambientGlow {
-    position: fixed;
-    top: -20vh;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 80vw;
-    height: 80vh;
-    background: radial-gradient(circle, rgba(138, 43, 226, 0.08) 0%, rgba(0, 0, 0, 0) 70%);
-    pointer-events: none;
-    z-index: 0;
-}
-
-/* ── Hero ─────────────────────────────────────────────────────── */
-.hero {
-    min-height: 70vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 180px 24px 80px;
-    position: relative;
-    z-index: 10;
-}
-
-.heroContent {
-    max-width: 6xl;
-    width: 100%;
+    width: min(1400px, 100% - 2 * clamp(16px, 3vw, 40px));
     margin: 0 auto;
+    padding-bottom: clamp(96px, 14vh, 160px);
+    color: #fff;
 }
 
-.eyebrow {
-    font-family: 'DM Mono', monospace;
-    font-size: 11px;
-    letter-spacing: 0.3em;
-    text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.8);
-    margin-bottom: 2rem;
+/* ── Hero ────────────────────────────────────────────────────── */
+.hero {
+    padding: clamp(150px, 24svh, 230px) 0 clamp(56px, 9svh, 96px);
+    text-align: center;
 }
 
 .headline {
-    font-family: 'Cabinet Grotesk', 'Space Grotesk', sans-serif;
-    font-size: clamp(3rem, 6vw, 6.5rem);
-    font-weight: 800;
-    line-height: 1.1;
-    letter-spacing: -0.04em;
-    color: #ffffff;
-    margin-bottom: 2rem;
-    max-width: 1200px;
-    margin-left: auto;
-    margin-right: auto;
+    max-width: 1100px;
+    margin: 0 auto 1.6rem;
+    font: 500 clamp(2.75rem, 6vw, 6rem)/1.08 'Space Grotesk', sans-serif;
+    letter-spacing: -0.045em;
     text-wrap: balance;
+    animation: rise 800ms var(--ease-out) both;
 }
 
 .inlineImage {
     display: inline-block;
     width: 2.2em;
-    height: 0.85em;
-    border-radius: 9999px;
-    vertical-align: middle;
-    background-size: cover;
-    background-position: center;
-    margin: 0 0.15em;
-    filter: grayscale(80%) contrast(120%);
-    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2);
+    height: 0.8em;
+    margin: 0 0.1em;
+    border-radius: 99px;
+    vertical-align: -0.08em;
+    background: url('/events/cmti-1-sm.webp') center 45% / cover;
 }
 
 .subhead {
-    font-family: 'DM Sans', sans-serif;
-    font-size: clamp(1rem, 1.5vw, 1.25rem);
-    color: rgba(255, 255, 255, 0.8);
-    max-width: 600px;
+    max-width: 46ch;
     margin: 0 auto;
-    line-height: 1.6;
+    font: 400 clamp(1.05rem, 1.4vw, 1.2rem)/1.55 'DM Sans', sans-serif;
+    color: var(--text-2);
+    animation: rise 800ms var(--ease-out) 80ms both;
 }
 
-/* ── Bento Grid ─────────────────────────────────────────────── */
-.bentoSection {
-    padding: 40px 24px;
-    max-width: 1400px;
-    margin: 0 auto;
-    position: relative;
-    z-index: 10;
-}
+@keyframes rise { from { opacity: 0; transform: translateY(16px); } }
 
-.bentoGrid {
+/* ── Grid ────────────────────────────────────────────────────── */
+.grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    grid-auto-rows: 280px;
-    grid-auto-flow: dense; /* The magic for gapless filling! */
-    gap: 16px; /* Reduced gap to feel tighter */
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-auto-rows: 340px;
+    gap: 14px;
+    list-style: none;
 }
 
-@media (max-width: 1024px) {
-    .bentoGrid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
+.wide { grid-column: span 2; }
+.lead { grid-column: span 2; grid-row: span 2; }
 
-@media (max-width: 768px) {
-    .bentoGrid {
-        grid-template-columns: 1fr;
-        grid-auto-rows: 320px;
-    }
-}
+.cell { opacity: 0; transform: translateY(20px); transition: opacity 500ms ease, transform 700ms var(--ease-out); }
+.isIn { opacity: 1; transform: none; }
 
-.bentoCard {
-    position: relative;
-    border-radius: 24px;
-    overflow: hidden;
-    background: #080808;
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    transition: transform 700ms cubic-bezier(0.23, 1, 0.32, 1), border-color 400ms ease;
-    cursor: pointer;
-    will-change: transform;
-}
-
-.bentoCard:hover {
-    transform: scale(0.98);
-    border-color: rgba(255, 255, 255, 0.3);
-}
-
-.col-span-1 { grid-column: span 1; }
-.col-span-2 { grid-column: span 2; }
-.col-span-3 { grid-column: span 3; }
-.row-span-1 { grid-row: span 1; }
-.row-span-2 { grid-row: span 2; }
-
-@media (max-width: 768px) {
-    .col-span-1, .col-span-2, .col-span-3 {
-        grid-column: span 1;
-    }
-    .row-span-2 {
-        grid-row: span 1;
-    }
-}
-
-.cardImageBg {
-    position: absolute;
-    inset: 0;
-    background-size: cover;
-    background-position: center;
-    filter: grayscale(60%) contrast(110%);
-    opacity: 0.7;
-    transition: transform 1.5s cubic-bezier(0.23, 1, 0.32, 1), filter 700ms ease, opacity 700ms ease;
-}
-
-.bentoCard:hover .cardImageBg {
-    transform: scale(1.05);
-    filter: grayscale(0%) contrast(100%);
-    opacity: 0.9;
-}
-
-.cardOverlay {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(0deg, rgba(5,5,5,0.95) 0%, rgba(5,5,5,0.2) 60%, rgba(5,5,5,0.6) 100%);
-    z-index: 1;
-    transition: background 400ms ease;
-}
-
-.bentoCard:hover .cardOverlay {
-    background: linear-gradient(0deg, rgba(5,5,5,0.85) 0%, rgba(5,5,5,0.1) 60%, rgba(5,5,5,0.4) 100%);
-}
-
-.cardContent {
-    position: relative;
-    z-index: 2;
+/* ── Tile ────────────────────────────────────────────────────── */
+.tile {
+    display: flex;
+    flex-direction: column;
     height: 100%;
+    overflow: hidden;
+    border-radius: 14px;
+    background: #121214;
+    color: inherit;
+    text-decoration: none;
+    transition: background-color 200ms ease, transform 160ms ease-out;
+}
+
+.tile:active { transform: scale(0.985); }
+.tile:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+
+.wide .tile { flex-direction: row; }
+
+.media {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.wide .media { flex: 0 0 52%; }
+
+.media img,
+.media svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 500ms var(--ease-out);
+}
+
+.text {
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    padding: 32px;
+    padding: 18px 20px 20px;
 }
 
-.cardTop {
+.wide .text { flex: 1; min-width: 0; padding: 22px; }
+.lead .text { padding: 24px 26px 26px; }
+.textTile .text { flex: 1; padding: 22px; }
+
+/* Text tiles and wide tiles have height to spare: headline sits low, date stays on top */
+.wide .title,
+.textTile .title { margin-top: auto; }
+
+.meta {
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
-    align-items: center;
+    gap: 2px 14px;
+    font: 400 13px/1.5 'DM Sans', sans-serif;
+    color: var(--text-3);
 }
 
-.tag {
-    font-family: 'DM Mono', monospace;
-    font-size: 11px;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    background: rgba(255, 255, 255, 0.1);
-    backdrop-filter: blur(8px);
-    padding: 6px 14px;
-    border-radius: 20px;
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    color: #fff;
-}
-
-.date {
-    font-family: 'DM Mono', monospace;
-    font-size: 11px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.8);
-}
-
-.cardBottom {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-}
+.meta span:first-child { color: #fff; }
 
 .title {
-    font-family: 'Cabinet Grotesk', 'Space Grotesk', sans-serif;
-    font-size: clamp(1.5rem, 2.5vw, 2rem);
-    font-weight: 700;
-    line-height: 1.1;
+    margin-top: 10px;
+    font: 500 clamp(1.15rem, 1.45vw, 1.35rem)/1.2 'Space Grotesk', sans-serif;
     letter-spacing: -0.02em;
-    margin: 0;
+    text-wrap: balance;
+}
+
+.wide .title { font-size: clamp(1.3rem, 1.8vw, 1.7rem); }
+.lead .title { font-size: clamp(1.7rem, 2.9vw, 2.6rem); line-height: 1.05; letter-spacing: -0.035em; }
+
+.figure {
+    display: block;
+    margin-bottom: 4px;
+    font: 400 clamp(5rem, 7.5vw, 7rem)/0.85 'Bebas Neue', sans-serif;
+    letter-spacing: 0;
 }
 
 .desc {
-    font-family: 'DM Sans', sans-serif;
-    font-size: 1rem;
-    color: rgba(255, 255, 255, 0.65);
-    line-height: 1.5;
-    margin: 0;
-    max-width: 80%;
+    margin-top: 8px;
+    max-width: 52ch;
+    font: 400 15px/1.5 'DM Sans', sans-serif;
+    color: var(--text-2);
+    text-wrap: pretty;
+}
+
+.action {
+    align-self: flex-start;
+    margin-top: 12px;
+    font: 500 14px/1.4 'DM Sans', sans-serif;
+    text-decoration: underline;
+    text-decoration-color: rgba(255, 255, 255, 0.35);
+    text-underline-offset: 5px;
+    transition: text-decoration-color 200ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .tile:hover { background: #1a1a1d; }
+    .tile:hover .media img,
+    .tile:hover .media svg { transform: scale(1.03); }
+    .tile:hover .action { text-decoration-color: #fff; }
+}
+
+/* ── Medium: two columns, still gapless ──────────────────────── */
+@media (max-width: 1080px) {
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* ── Phone: one column, tiles as tall as their content ───────── */
+@media (max-width: 640px) {
+    .grid { grid-template-columns: minmax(0, 1fr); grid-auto-rows: auto; }
+    .wide,
+    .lead { grid-column: auto; grid-row: auto; }
+    .wide .tile { flex-direction: column; }
+    .media,
+    .wide .media { flex: none; aspect-ratio: 3 / 2; }
+    .text,
+    .wide .text,
+    .lead .text { padding: 18px 18px 20px; }
+    .wide .title { margin-top: 10px; }
+    .textTile .title { margin-top: 36px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .headline,
+    .subhead { animation: none; }
+    .cell { transform: none; }
+    .media img,
+    .media svg,
+    .tile { transition: none; }
+    .tile:hover .media img,
+    .tile:hover .media svg,
+    .tile:active { transform: none; }
 }

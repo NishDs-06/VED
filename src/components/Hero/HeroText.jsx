@@ -1,4 +1,11 @@
 import { forwardRef } from 'react'
+import styles from './Hero.module.css'
+
+// Jumps straight there: gliding would play every pinned section on the way
+function goToFooter(e) {
+    e.preventDefault()
+    document.getElementById('connect')?.scrollIntoView()
+}
 
 /**
  * HeroText — Layer 4 (corrected spec)
@@ -46,6 +53,7 @@ const HeroText = forwardRef(function HeroText(_, ref) {
             >
                 MIT BLR
             </p>
+            <a href="#connect" className={styles.joinButton} onClick={goToFooter}>Join VED</a>
         </div>
     )
 })

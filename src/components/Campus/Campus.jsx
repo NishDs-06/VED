@@ -27,9 +27,9 @@ export default function Campus() {
                 scrollTrigger: {
                     trigger: containerRef.current,
                     start: 'top top',
-                    end: '+=300%',
+                    end: '+=110%',
                     pin: true,
-                    scrub: 2,
+                    scrub: 0.6,
                     refreshPriority: -1,
                 }
             });
@@ -60,18 +60,28 @@ export default function Campus() {
                   duration: 0.6,
                   stagger: 0.1,
                   ease: 'power2.out'
-              }, 0.3);
+              }, 0.62);
               
             return () => { tl.kill(); };
         });
 
         mm.add("(max-width: 768px)", () => {
-            const vh = window.innerHeight;
+            const videoEl = videoRef.current.querySelector('video');
+            const vh = containerRef.current.clientHeight;
             const vw = window.innerWidth;
             const widthPx = vw * 0.90; // 90vw width
             const heightPx = widthPx * (9 / 16); // 16:9 aspect ratio
             const heightPct = (heightPx / vh) * 100;
             const bottomPct = 100 - 10 - heightPct;
+
+            // The whole 16:9 video, sized to cover the screen. It then shrinks to exactly fill the
+            // card, so the card shows the building and not just the sky above it.
+            const videoH = Math.max(vh, vw * (9 / 16));
+            const videoW = videoH * (16 / 9);
+            gsap.set(videoEl, {
+                position: 'absolute', width: videoW, height: videoH, maxWidth: 'none',
+                left: (vw - videoW) / 2, top: (vh - videoH) / 2,
+            });
 
             // Copy sits under the video card rather than over the middle of the screen
             gsap.set(textRef.current, { top: vh * 0.1 + heightPx + 28 });
@@ -80,9 +90,9 @@ export default function Campus() {
                 scrollTrigger: {
                     trigger: containerRef.current,
                     start: 'top top',
-                    end: '+=200%',
+                    end: '+=80%',
                     pin: true,
-                    scrub: 2,
+                    scrub: 0.6,
                     refreshPriority: -1,
                 }
             });
@@ -97,6 +107,12 @@ export default function Campus() {
                   duration: 1,
                   ease: 'power3.inOut'
               }, 0)
+              .fromTo(videoEl, { scale: 1, y: 0 }, {
+                  scale: widthPx / videoW,
+                  y: vh * 0.1 + heightPx / 2 - vh / 2,
+                  duration: 1,
+                  ease: 'power3.inOut'
+              }, 0)
               .fromTo(textRef.current.children, {
                   y: 30,
                   opacity: 0,
@@ -108,7 +124,7 @@ export default function Campus() {
                   duration: 0.6,
                   stagger: 0.1,
                   ease: 'power2.out'
-              }, 0.3)
+              }, 0.62)
               .to({}, { duration: 0.4 });
               
             return () => { tl.kill(); };
@@ -136,12 +152,12 @@ export default function Campus() {
             </div>
             
             <div className={styles.textContainer} ref={textRef}>
-                <h3 className={styles.title}>Our University</h3>
+                <h2 className={styles.title}>Our University</h2>
                 <p className={styles.lead}>
-                    Situated in a thriving technological hub, our institution provides a world-class ecosystem for next-generation engineering and research.
+                    VED is based at Manipal Institute of Technology, Bengaluru, and launched at its Innovation Centre in March 2026.
                 </p>
                 <p className={styles.description}>
-                    We operate at the intersection of industry standards and academic rigor, seamlessly bridging the gap between theoretical semiconductor physics and practical, real-world chip fabrication.
+                    Since then our members have fabricated MOS capacitors at CMTI, learned RISC-V from a Tenstorrent engineer, and met engineers from Google and Texas Instruments.
                 </p>
             </div>
         </section>
